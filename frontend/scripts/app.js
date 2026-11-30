@@ -782,13 +782,10 @@ reloadSessionsEl?.addEventListener('click', carregarSessoes);
     const user = await window.Auth.requireAuth(['admin', 'gestor', 'instrutor', 'colaborador']);
     if (!user) return;
 
-    // Carrega configurações de captura do backend (sem auth)
+    // Carrega configurações de captura com a sessão validada.
     try {
-      const cfgRes = await fetch(`${CONFIG.API_BASE_URL}/config/publica`);
-      if (cfgRes.ok) {
-        const cfgJson = await cfgRes.json();
-        aplicarConfigPublica(cfgJson?.data);
-      }
+      const cfgJson = await window.Auth.apiJson('/config/publica');
+      aplicarConfigPublica(cfgJson?.data);
     } catch (_) {
       // Falha silenciosa — usa defaults do CONFIG
     }

@@ -53,3 +53,8 @@ body {
   margin: 0;
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
+
+/* Páginas internas só são exibidas após /auth/me validar a sessão. */
+body[data-layout='internal']:not(.auth-verified) {
+  visibility: hidden;
+}

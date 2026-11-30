@@ -6,7 +6,7 @@
  * Rotas cobertas:
  *   GET  /admin/configuracoes          → listarConfiguracoes  (admin)
  *   PUT  /admin/configuracoes          → atualizarConfiguracoes (admin)
- *   GET  /config/publica               → obterConfigPublica   (sem auth)
+ *   GET  /config/publica               → obterConfigPublica   (autenticado)
  *   GET  /tipos-sessao                 → listarTiposSessao    (admin, instrutor)
  *   POST /tipos-sessao                 → criarTipoSessao      (admin)
  *   PUT  /tipos-sessao/:id             → atualizarTipoSessao  (admin)
@@ -103,7 +103,7 @@ async function atualizarConfiguracoes(req, res) {
   }
 }
 
-// ─── Config Pública (sem autenticação) ───────────────────────────────────────
+// ─── Configuração consumida pelo frontend autenticado ───────────────────────
 
 async function obterConfigPublica(req, res) {
   try {

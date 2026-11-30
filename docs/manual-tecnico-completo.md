@@ -349,10 +349,10 @@ Ao iniciar, o backend garante:
 - `GET /health`
 - `POST /auth/login`
 - `POST /auth/bootstrap-admin` quando `ALLOW_BOOTSTRAP_ADMIN=true`
-- `GET /config/publica`
 
 ### 6.2 Auth
 
+- `GET /config/publica`
 - `GET /auth/me`
 - `POST /auth/logout`
 - `POST /auth/alterar-senha`

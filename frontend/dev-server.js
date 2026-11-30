@@ -56,9 +56,15 @@ function injectRuntimeConfig(html) {
 function resolveStaticFile(requestUrl) {
   const incomingUrl = new URL(requestUrl, 'http://127.0.0.1');
   const pathname = decodeURIComponent(incomingUrl.pathname === '/' ? '/index.html' : incomingUrl.pathname);
-  const resolvedPath = path.resolve(FRONTEND_ROOT, `.${pathname}`);
+  const allowed = pathname === '/index.html'
+    || /^\/pages\/[\w-]+\.html$/.test(pathname)
+    || /^\/(?:scripts|components)\/[\w-]+\.js$/.test(pathname)
+    || /^\/styles\/[\w-]+\.css$/.test(pathname)
+    || /^\/assets\/img\/[\w-]+\.(?:gif|jpe?g|png|svg|webp)$/.test(pathname);
+  if (!allowed) return null;
 
-  if (!resolvedPath.startsWith(FRONTEND_ROOT)) {
+  const resolvedPath = path.resolve(FRONTEND_ROOT, `.${pathname}`);
+  if (path.relative(FRONTEND_ROOT, resolvedPath).startsWith('..')) {
     return null;
   }
 

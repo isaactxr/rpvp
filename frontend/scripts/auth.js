@@ -348,6 +348,9 @@
     preencherUsuarioUI();
     bindLogoutButton();
     filtrarNavPorPerfil(user.perfil_acesso);
+    if (document.body?.dataset.layout === 'internal') {
+      document.body.classList.add('auth-verified');
+    }
     return user;
   }
 

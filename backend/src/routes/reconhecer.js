@@ -21,10 +21,8 @@ if (config.ALLOW_BOOTSTRAP_ADMIN) {
   router.post('/auth/bootstrap-admin', controller.bootstrapAdmin);
 }
 
-// Endpoint público — sem autenticação
-router.get('/config/publica', adminController.obterConfigPublica);
-
 router.use(autenticar);
+router.get('/config/publica', adminController.obterConfigPublica);
 router.get('/auth/me', controller.me);
 router.post('/auth/logout', controller.logout);
 router.post('/auth/alterar-senha', controller.alterarMinhaSenhaPrimeiroAcesso);

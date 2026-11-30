@@ -209,10 +209,10 @@ Base usada pelo navegador: o frontend consome via proxy `/api`, removido pelo `f
 - `GET /health`
 - `POST /auth/login`
 - `POST /auth/bootstrap-admin` (somente quando `ALLOW_BOOTSTRAP_ADMIN=true`)
-- `GET /config/publica`
 
 ### 6.2 Autenticados
 
+- `GET /config/publica`
 - `GET /auth/me`
 - `POST /auth/logout`
 - `POST /auth/alterar-senha`
@@ -340,7 +340,7 @@ Chaves definidas em `configService.DEFAULTS`:
 - `limite_exportacao`
 - `ttl_token_horas`
 
-Chaves publicas expostas em `GET /config/publica`:
+Chaves de captura enviadas ao frontend autenticado por `GET /config/publica`:
 
 - `ear_fechado`
 - `ear_aberto`

@@ -19,11 +19,11 @@ const submitBtn = document.getElementById('submitBtn');
 function getRedirectTarget() {
   const query = new URLSearchParams(window.location.search);
   const nextRaw = query.get('next');
-  if (!nextRaw) return '/pages/dashboard.html';
+  if (!nextRaw) return '/pages/sessoes.html';
 
   const next = decodeURIComponent(nextRaw).trim();
   if (!next || /^https?:\/\//i.test(next) || next.startsWith('//')) {
-    return '/pages/dashboard.html';
+    return '/pages/sessoes.html';
   }
 
   return next.startsWith('/') ? next : `/${next}`;

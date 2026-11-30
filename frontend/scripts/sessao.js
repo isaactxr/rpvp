@@ -1383,11 +1383,8 @@ DOM.tentarCameraBtn?.addEventListener('click', async () => {
   }
 
   try {
-    const cfgRes = await fetch(`${CONFIG.API_BASE_URL}/config/publica`);
-    if (cfgRes.ok) {
-      const cfgJson = await cfgRes.json();
-      aplicarConfigPublica(cfgJson?.data);
-    }
+    const cfgJson = await window.Auth.apiJson('/config/publica');
+    aplicarConfigPublica(cfgJson?.data);
   } catch (_err) {
     // mantém defaults
   }
