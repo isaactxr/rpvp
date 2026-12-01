@@ -11,8 +11,17 @@ function setup(saved, blocked = false) {
   const buttons = [];
   const logos = [];
   const root = { dataset: {} };
+  const bodyClasses = new Set();
   const document = {
     documentElement: root,
+    body: {
+      dataset: { layout: 'auth' },
+      classList: {
+        add: (value) => bodyClasses.add(value),
+        remove: (value) => bodyClasses.delete(value),
+        toggle: (value, active) => active ? bodyClasses.add(value) : bodyClasses.delete(value),
+      },
+    },
     addEventListener: (name, fn) => { events[name] = fn; },
     querySelectorAll: (selector) => selector === '[data-theme-toggle]' ? buttons : logos,
   };
@@ -27,12 +36,41 @@ function setup(saved, blocked = false) {
   const label = { textContent: '' };
   const button = { setAttribute: (key, value) => { attributes[key] = value; }, querySelector: () => label };
   buttons.push(button);
-  const logo = { setAttribute: (key, value) => { logo[key] = value; } };
+  const logoClasses = new Set();
+  const logoEvents = {};
+  const logo = {
+    src: '../assets/img/logo.png',
+    complete: false,
+    naturalWidth: 0,
+    classList: {
+      add: (value) => logoClasses.add(value),
+      remove: (value) => logoClasses.delete(value),
+    },
+    addEventListener: (name, fn) => { logoEvents[name] = fn; },
+    getAttribute: (key) => logo[key],
+    setAttribute: (key, value) => { logo[key] = value; },
+  };
   logos.push(logo);
   events.DOMContentLoaded();
   const toggle = () => events.click({ target: { closest: () => button } });
-  return { root, values, attributes, label, logo, toggle, storageEvents };
+  return { root, values, attributes, label, logo, logoClasses, logoEvents, bodyClasses, toggle, storageEvents };
 }
+
+test('tela de autenticação só aparece após carregar a logo, inclusive depois de trocar o tema', () => {
+  const s = setup();
+  assert.equal(s.bodyClasses.has('auth-ready'), false);
+  assert.equal(s.logoClasses.has('logo-ready'), false);
+  s.logo.naturalWidth = 180;
+  s.logoEvents.load();
+  assert.equal(s.bodyClasses.has('auth-ready'), true);
+  assert.equal(s.logoClasses.has('logo-ready'), true);
+  s.toggle();
+  assert.equal(s.bodyClasses.has('auth-ready'), false);
+  assert.equal(s.logoClasses.has('logo-ready'), false);
+  s.logoEvents.load();
+  assert.equal(s.bodyClasses.has('auth-ready'), true);
+  assert.equal(s.logoClasses.has('logo-ready'), true);
+});
 
 test('tema escuro é aplicado antes de montar a interface e sincroniza o botão', () => {
   const s = setup();

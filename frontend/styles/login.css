@@ -8,6 +8,10 @@ body {
   padding: 1rem;
 }
 
+body[data-layout='auth']:not(.auth-ready) > main {
+  visibility: hidden;
+}
+
 .login-shell {
   width: 100%;
   max-width: var(--page-max-width);
@@ -28,6 +32,10 @@ body {
   height: 60px;
   display: block;
   margin: 0 auto 0.75rem;
+}
+
+.logo:not(.logo-ready) {
+  visibility: hidden;
 }
 
 h1 {

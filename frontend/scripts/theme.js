@@ -4,6 +4,11 @@
 (function bootstrapTheme() {
   const key = 'laboral_theme_v1';
   const normalize = (value) => value === 'light' ? 'light' : 'dark';
+  const preparedLogos = new WeakSet();
+  function setAuthReady(ready) {
+    if (document.body?.dataset.layout !== 'auth') return;
+    document.body.classList.toggle('auth-ready', ready);
+  }
   let initial = 'dark';
   try {
     initial = normalize(localStorage.getItem(key));
@@ -22,7 +27,23 @@
       if (label) label.textContent = dark ? 'Escuro' : 'Claro';
     });
     document.querySelectorAll('[data-theme-logo]').forEach((logo) => {
-      logo.setAttribute('src', theme === 'dark' ? '../assets/img/logo.png' : '../assets/img/logo_dark.png');
+      if (!preparedLogos.has(logo)) {
+        logo.addEventListener('load', () => {
+          logo.classList.add('logo-ready');
+          setAuthReady(true);
+        });
+        preparedLogos.add(logo);
+      }
+      const src = theme === 'dark' ? '../assets/img/logo.png' : '../assets/img/logo_dark.png';
+      if (logo.getAttribute('src') !== src) {
+        logo.classList.remove('logo-ready');
+        setAuthReady(false);
+        logo.setAttribute('src', src);
+      }
+      if (logo.complete && logo.naturalWidth > 0) {
+        logo.classList.add('logo-ready');
+        setAuthReady(true);
+      }
     });
   }
 
